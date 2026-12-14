@@ -1,8 +1,8 @@
-target/
+.idea/
 *.iml
-\.idea
 
+# Terraform
+.terraform/
 *.tfstate*
 *.tfvars
 .terraform.lock.hcl
-.terraform/
