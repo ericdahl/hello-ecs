@@ -1,6 +1,6 @@
 [
   {
-    "image": "ericdahl/hello-ecs:7f152d1",
+    "image": "${image}",
     "name": "hello-ecs",
     "portMappings": [
       {
@@ -18,7 +18,7 @@
       "logDriver": "awslogs",
       "options": {
         "awslogs-group": "${cw_log_group}",
-        "awslogs-region": "us-west-2",
+        "awslogs-region": "${aws_region}",
         "awslogs-stream-prefix": "hello-ecs"
       }
     }

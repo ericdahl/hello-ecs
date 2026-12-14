@@ -1,8 +1,10 @@
 resource "aws_ecs_task_definition" "default" {
   family = local.name
   container_definitions = templatefile("${path.module}/templates/tasks/app.json", {
+    image        = var.app_image,
     redis_host   = aws_elasticache_cluster.default.cache_nodes[0].address,
-    cw_log_group = aws_cloudwatch_log_group.app.name
+    cw_log_group = aws_cloudwatch_log_group.app.name,
+    aws_region   = var.aws_region
   })
 
   requires_compatibilities = ["FARGATE"]

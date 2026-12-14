@@ -6,6 +6,13 @@ resource "aws_lb_target_group" "default" {
   target_type = "ip"
 
   deregistration_delay = 0
+
+  # Use the actuator health endpoint rather than "/", which increments the
+  # Redis counter on every check. It returns 503 when Redis is unreachable.
+  health_check {
+    path    = "/actuator/health"
+    matcher = "200"
+  }
 }
 
 resource "aws_lb" "default" {

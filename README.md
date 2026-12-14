@@ -67,6 +67,14 @@ make deploy
 
 This runs the build and then pushes `ericdahl/hello-ecs:<git-sha>` to Docker Hub.
 
+### Image builds in CI
+
+The `ci` GitHub Actions workflow builds the image on every pull request. On pushes to
+`master` it also publishes `ericdahl/hello-ecs:<git-sha>` and `ericdahl/hello-ecs:latest`
+to Docker Hub, once the repository has `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets
+(a Docker Hub access token with write access). Without those secrets it only builds.
+The same workflow runs `terraform fmt -check` and `terraform validate`.
+
 ### Build without Docker
 
 If you just want to verify the Java app builds:
@@ -117,6 +125,7 @@ terraform plan -var 'admin_cidr_ingress=YOUR.IP.ADDR.ESS/32'
 Optional variables:
 - `aws_region` (default: `us-west-2`)
 - `az_count` (default: `2`)
+- `app_image` (default: `ericdahl/hello-ecs:latest`). Pin a commit tag for repeatable deploys, for example `-var 'app_image=ericdahl/hello-ecs:abc1234'`
 
 Example:
 
@@ -164,5 +173,6 @@ terraform destroy -var 'admin_cidr_ingress=YOUR.IP.ADDR.ESS/32'
 ## Notes
 
 - The ECS service currently deploys into public subnets to keep the example simple and avoid NAT Gateway cost.
-- The task definition references a prebuilt Docker image tag in `terraform/templates/tasks/app.json`, so make sure the referenced image exists before deploying.
+- The task definition uses the image in the `app_image` variable, so make sure that image exists in the registry before deploying.
+- The ALB health check uses `/actuator/health`, which reports DOWN (503) when Redis is unreachable.
 - This repository is best treated as a learning/demo project rather than a production-ready template.

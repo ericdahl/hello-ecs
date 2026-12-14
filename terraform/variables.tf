@@ -9,5 +9,10 @@ variable "az_count" {
 }
 
 variable "admin_cidr_ingress" {
-  description = "CIDR to allow tcp/22 ingress to EC2 instance"
+  description = "CIDR allowed to reach the ECS tasks directly on tcp/8080 for debugging"
+}
+
+variable "app_image" {
+  description = "Container image for the app. Pin to a commit tag (ericdahl/hello-ecs:<git-sha>) for repeatable deploys."
+  default     = "ericdahl/hello-ecs:latest"
 }
