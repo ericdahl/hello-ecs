@@ -1,4 +1,0 @@
-server:
-  jetty:
-    accesslog:
-      enabled: true
